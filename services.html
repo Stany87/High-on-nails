@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Published Pricing | High on Nails Vadodara</title>
+    <meta name="description" content="Explore published prices for luxury gel extensions, acrylic sculpted nails, bespoke 3D chrome nail art, Russian manicure, pedicure rituals, and lash extensions in Vadodara.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage services-page">
+
+    <!-- AMBIENT PARTICLES -->
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- SITE HEADER -->
+    <header class="platform-header" id="siteHeader">
+        <div class="site-header">
+            <a href="index.html" class="brand platform-brand" aria-label="High on Nails home">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="assets/High on nails logo.png" alt="High on Nails" width="48" height="48">
+                </span>
+                <span class="brand-text">
+                    <b>High on</b>
+                    <small>Nails</small>
+                </span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Primary navigation">
+                <a href="about.html">About us</a>
+                <a href="services.html" class="active">Services &amp; Pricing</a>
+                <a href="contact.html">Studios</a>
+                <a href="academy.html">Academy</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a class="header-cta platform-header-cta" href="index.html#booking">
+                Book appointment <span aria-hidden="true">↗</span>
+            </a>
+
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open site navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE DRAWER -->
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-header">
+            <span class="brand-text"><b>High on</b><small>Nails</small></span>
+            <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+            <a href="index.html" class="mobile-nav-item">Home</a>
+            <a href="about.html" class="mobile-nav-item">About us</a>
+            <a href="services.html" class="mobile-nav-item active">Services &amp; Pricing</a>
+            <a href="academy.html" class="mobile-nav-item">Academy Masterclass</a>
+            <a href="gallery.html" class="mobile-nav-item">Gallery Lookbook</a>
+            <a href="contact.html" class="mobile-nav-item">Studios &amp; Contact</a>
+            <a href="index.html#booking" class="mobile-nav-cta">Book appointment ↗</a>
+        </nav>
+    </div>
+
+    <main id="main">
+
+        <!-- ─── 01 SERVICES HERO ─── -->
+        <section class="subpage-hero">
+            <div class="subpage-hero-bg" style="background-image: url('assets/hero-aesthetic-bg.jpg');"></div>
+            <div class="subpage-hero-container">
+                <div class="subpage-badge">
+                    <span class="subpage-badge-dot"></span>
+                    <span>HONEST &amp; TRANSPARENT PUBLISHED MENU</span>
+                </div>
+                <h1 class="subpage-hero-title">
+                    Our Complete Menu &amp;<br>
+                    <em>Published Pricing</em>
+                </h1>
+                <p class="subpage-hero-subtitle">
+                    Every service at High on Nails is performed using medical-grade sanitized implements, premium European and Japanese gels, and custom hand-sculpted techniques.
+                </p>
+                <div class="subpage-hero-actions">
+                    <a href="index.html#booking" class="platform-button platform-button-pink">Book an Appointment ↗</a>
+                    <a href="#extensions" class="platform-button platform-button-ghost">Explore Categories ↓</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── 02 SERVICES CATALOG ─── -->
+        <section class="services-full-section" id="menu">
+            <div class="platform-section-inner">
+
+                <!-- CATEGORY JUMP NAV -->
+                <div class="service-category-nav" role="navigation" aria-label="Service categories">
+                    <a href="#extensions" class="service-cat-pill active">Extensions &amp; Overlays</a>
+                    <a href="#art-tiers" class="service-cat-pill">3D Nail Art Tiers</a>
+                    <a href="#manicures" class="service-cat-pill">Russian Manicures</a>
+                    <a href="#pedicures" class="service-cat-pill">Pedicures &amp; Spa</a>
+                    <a href="#lashes" class="service-cat-pill">Lash Extensions</a>
+                </div>
+
+                <!-- CATEGORY 1: EXTENSIONS & OVERLAYS -->
+                <div class="service-category-block" id="extensions">
+                    <div class="category-block-header">
+                        <span class="platform-kicker">CATEGORY 01</span>
+                        <h2>Nail Extensions &amp; Sculpting Overlays</h2>
+                        <p>Durable, lightweight sculpted length tailored to your natural nail bed curvature.</p>
+                    </div>
+
+                    <div class="service-menu-grid">
+                        <!-- Card 1 -->
+                        <div class="menu-item-card">
+                            <div class="menu-item-media">
+                                <img src="assets/service-gel.jpg" alt="Full Set Gel Nail Extensions" loading="lazy">
+                                <span class="menu-price-badge">₹2,500</span>
+                                <span class="menu-badge-tier">POPULAR</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Full Set Gel Extensions</h3>
+                                    <span class="menu-time-tag">⏱ 90–120m</span>
+                                </div>
+                                <p class="menu-desc">Hand-sculpted soft or hard gel extensions on paper forms or full tips. Includes dry Russian cuticle prep and single-tone gel polish finish.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Medical-grade prep</span>
+                                    <span>✦ Lasts 4–5 weeks</span>
+                                    <span>✦ Zero lifting guarantee</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20to%20book%20Full%20Set%20Gel%20Extensions." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="menu-item-card">
+                            <div class="menu-item-media">
+                                <img src="assets/service-acrylic.jpg" alt="Acrylic Sculpted Nail Extensions" loading="lazy">
+                                <span class="menu-price-badge">₹2,000</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Acrylic Sculpted Extensions</h3>
+                                    <span class="menu-time-tag">⏱ 90m</span>
+                                </div>
+                                <p class="menu-desc">Ultra-durable powder acrylic sculpted with forms for sharp coffin, stiletto, almond, or square shapes. Superior strength for active daily lifestyles.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Maximum strength</span>
+                                    <span>✦ Lasts 4–6 weeks</span>
+                                    <span>✦ C-curve pinched</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20to%20book%20Acrylic%20Extensions." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="menu-item-card">
+                            <div class="menu-item-media">
+                                <img src="assets/work-chrome.jpg" alt="Builder Gel BIAB Overlay on Natural Nails" loading="lazy">
+                                <span class="menu-price-badge">₹1,500</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Builder Gel (BIAB) Overlay</h3>
+                                    <span class="menu-time-tag">⏱ 60m</span>
+                                </div>
+                                <p class="menu-desc">Reinforce and strengthen your natural nail bed with flexible builder gel. Promotes healthy natural growth without cracking, chipping, or breakage.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Natural nail strengthening</span>
+                                    <span>✦ Lasts 3–4 weeks</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20to%20book%20a%20Builder%20Gel%20Overlay." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="menu-item-card">
+                            <div class="menu-item-media">
+                                <img src="assets/academy-kit.jpg" alt="Extension Infill Refill and Rebalance" loading="lazy">
+                                <span class="menu-price-badge">₹1,400</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Extension Infill &amp; Rebalance</h3>
+                                    <span class="menu-time-tag">⏱ 60m</span>
+                                </div>
+                                <p class="menu-desc">Growth gap rebalancing, apex reshaping, cuticle refresh, and fresh single-color application for existing gel or acrylic extension sets.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Recommended every 3 weeks</span>
+                                    <span>✦ Fresh polish included</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20to%20book%20an%20Extension%20Infill." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 2: BESPOKE NAIL ART TIERS -->
+                <div class="service-category-block" id="art-tiers">
+                    <div class="category-block-header">
+                        <span class="platform-kicker">CATEGORY 02</span>
+                        <h2>Bespoke Nail Art Tiers</h2>
+                        <p>Artistic freedom from subtle glazed pearl chrome to elaborate 3D sculpted couture.</p>
+                    </div>
+
+                    <div class="service-menu-grid">
+                        <!-- Card 1 -->
+                        <div class="menu-item-card">
+                            <div class="menu-item-media">
+                                <img src="assets/work-chrome.jpg" alt="Tier 1 Minimalist Chrome and French Nail Art" loading="lazy">
+                                <span class="menu-price-badge">₹25 <small>/ nail</small></span>
+                                <span class="menu-badge-tier">TIER 1</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Minimalist Chrome &amp; Micro French</h3>
+                                    <span class="menu-time-tag">⏱ +15m</span>
+                                </div>
+                                <p class="menu-desc">Glazed donut pearl chrome, micro French tips, minimalist gold foil flakes, metallic line borders, or subtle single-dot accents.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Clean girl luxury</span>
+                                    <span>✦ High shine mirror finish</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20Tier%201%20Chrome%20Nail%20Art." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="menu-item-card">
+                            <div class="menu-item-media">
+                                <img src="assets/work-floral.jpg" alt="Tier 2 Hand Painted Floral and Ombre Art" loading="lazy">
+                                <span class="menu-price-badge">₹50 <small>/ nail</small></span>
+                                <span class="menu-badge-tier">TIER 2</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Hand-Painted Botanical &amp; Ombré</h3>
+                                    <span class="menu-time-tag">⏱ +30m</span>
+                                </div>
+                                <p class="menu-desc">Baby boomer ombré gradients, hand-painted porcelain floral vines, tortoiseshell, gingham checks, or geometric negative space art.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Freehand artisan painting</span>
+                                    <span>✦ Custom color matching</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20Tier%202%20Floral%20Nail%20Art." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="menu-item-card highlight">
+                            <div class="menu-item-media">
+                                <img src="assets/service-art.jpg" alt="Tier 3 3D Sculpted Charms and Korean Glass Art" loading="lazy">
+                                <span class="menu-price-badge">₹100 <small>/ nail</small></span>
+                                <span class="menu-badge-tier">SIGNATURE</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>3D Sculpted Charms &amp; Korean Art</h3>
+                                    <span class="menu-time-tag">⏱ +45m</span>
+                                </div>
+                                <p class="menu-desc">Hand-sculpted 3D gold serpents, molten metallic chrome drips, Swarovski crystal clusters, Korean jelly glass textures, and encapsulated pearls.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Signature high-fashion</span>
+                                    <span>✦ 3D tactile jewelry feel</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20Tier%203%203D%20Sculpted%20Nail%20Art." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="menu-item-card">
+                            <div class="menu-item-media">
+                                <img src="assets/work-cherry.jpg" alt="Bridal and Festive Full Set Nail Art" loading="lazy">
+                                <span class="menu-price-badge">₹1,500 <small>/ 10 fingers</small></span>
+                                <span class="menu-badge-tier">BRIDAL</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Bridal &amp; Festive Couture Full Set</h3>
+                                    <span class="menu-time-tag">⏱ +60m</span>
+                                </div>
+                                <p class="menu-desc">Custom pre-wedding consultation, moodboard matching, luxury pearls, gold leaf gilding, and intricate bridal motifs across all 10 fingers.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Complete 10-finger styling</span>
+                                    <span>✦ Wedding outfit consultation</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20to%20book%20a%20Bridal%20Couture%20Nail%20Set." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 3: MANICURES & PEDICURES -->
+                <div class="service-category-block" id="manicures">
+                    <div class="category-block-header">
+                        <span class="platform-kicker">CATEGORY 03</span>
+                        <h2>Russian Manicures &amp; Spa Rituals</h2>
+                        <p>Hospital-grade hygiene with medical autoclave sterilization for spotless cuticle care.</p>
+                    </div>
+
+                    <div class="service-menu-grid">
+                        <!-- Card 1 -->
+                        <div class="menu-item-card">
+                            <div class="menu-item-media">
+                                <img src="assets/service-russian.jpg" alt="Signature Russian Dry E-File Manicure" loading="lazy">
+                                <span class="menu-price-badge">₹900</span>
+                                <span class="menu-badge-tier">ESSENTIAL</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Signature Russian Dry Manicure</h3>
+                                    <span class="menu-time-tag">⏱ 45m</span>
+                                </div>
+                                <p class="menu-desc">Precision e-file diamond bit cuticle detailing, deep pocket cleaning without water soaking, diamond buffing, and organic cuticle nourishing oil.</p>
+                                <div class="menu-meta">
+                                    <span>✦ 100% sterilized diamond bits</span>
+                                    <span>✦ Seamless cuticle line</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20to%20book%20a%20Russian%20Manicure." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="menu-item-card" id="pedicures">
+                            <div class="menu-item-media">
+                                <img src="assets/service-pedicure.jpg" alt="Luxury Botanical Pedicure Spa Ritual" loading="lazy">
+                                <span class="menu-price-badge">₹1,200</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Botanical Spa Pedicure Ritual</h3>
+                                    <span class="menu-time-tag">⏱ 60m</span>
+                                </div>
+                                <p class="menu-desc">Warm rose petal soak in ceramic wooden basins, dead sea salt exfoliation, callus softening treatment, intensive moisture mask, and nail lacquer.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Private bouclé lounge chair</span>
+                                    <span>✦ Foot &amp; calf massage</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20to%20book%20a%20Spa%20Pedicure." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 4: LASH EXTENSIONS & LIFTS -->
+                <div class="service-category-block" id="lashes">
+                    <div class="category-block-header">
+                        <span class="platform-kicker">CATEGORY 04</span>
+                        <h2>Lash Extensions &amp; Keratin Lifts</h2>
+                        <p>Featherlight weightless lash styling customized to your unique eye shape.</p>
+                    </div>
+
+                    <div class="service-menu-grid">
+                        <!-- Card 1 -->
+                        <div class="menu-item-card">
+                            <div class="menu-item-media">
+                                <img src="assets/service-lash.jpg" alt="Hybrid and Volume Luxe Lash Extensions" loading="lazy">
+                                <span class="menu-price-badge">₹2,800</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Hybrid / Volume Luxe Lashes</h3>
+                                    <span class="menu-time-tag">⏱ 90m</span>
+                                </div>
+                                <p class="menu-desc">Featherlight silk lash fans hand-grafted onto individual natural lashes for a fluttery, wide-eyed gaze with zero clumping or heaviness.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Custom eye map styling</span>
+                                    <span>✦ Lasts 4–6 weeks</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20to%20book%20Hybrid%20Lash%20Extensions." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="menu-item-card">
+                            <div class="menu-item-media">
+                                <img src="assets/service-lash.jpg" alt="Keratin Lash Lift and Deep Tint" loading="lazy">
+                                <span class="menu-price-badge">₹1,800</span>
+                            </div>
+                            <div class="menu-item-body">
+                                <div class="menu-item-top">
+                                    <h3>Keratin Lash Lift &amp; Deep Tint</h3>
+                                    <span class="menu-time-tag">⏱ 60m</span>
+                                </div>
+                                <p class="menu-desc">Semi-permanent upward curl and deep jet black tint for natural lashes. Opens the eyes with stunning natural definition and zero mascara needed.</p>
+                                <div class="menu-meta">
+                                    <span>✦ Natural lash nourishing</span>
+                                    <span>✦ Lasts 6–8 weeks</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="index.html#booking" class="platform-button platform-button-pink" style="padding: 8px 18px; font-size: 12px;">Book Appointment ↗</a>
+                                    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20to%20book%20a%20Keratin%20Lash%20Lift." target="_blank" rel="noopener" class="menu-book-btn">WhatsApp ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ─── 03 BOOKING CTA STRIP ─── -->
+        <section class="services-cta-section">
+            <div class="platform-section-inner">
+                <div class="cta-banner-box">
+                    <h2>Ready to Experience High on Nails?</h2>
+                    <p>Appointments are 100% reservation-led to ensure dedicated 1-on-1 artist attention with zero waiting time.</p>
+                    <div class="cta-banner-actions">
+                        <a href="index.html#booking" class="platform-button platform-button-pink">Book Your Appointment ↗</a>
+                        <a href="https://wa.me/919737888872" class="platform-button platform-button-light" target="_blank" rel="noopener">Chat on WhatsApp Concierge</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ─── RICH SITE FOOTER ─── -->
+    <footer class="platform-footer">
+        <div class="platform-footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <div class="brand">
+                        <div class="brand-mark">
+                            <img src="assets/High on nails logo.png" alt="High on Nails Emblem">
+                        </div>
+                        <div class="brand-text">
+                            <b>High on</b>
+                            <small>NAILS</small>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        Vadodara's premier luxury nail art atelier and career-building academy. Setting the standard in artistry, hygiene, and education.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services &amp; Pricing</a></li>
+                        <li><a href="academy.html">Academy Masterclass</a></li>
+                        <li><a href="gallery.html">Portfolio Gallery</a></li>
+                        <li><a href="contact.html">Studios &amp; Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Signature Services</h4>
+                    <ul>
+                        <li><a href="#extensions">Gel Nail Extensions (₹2,500)</a></li>
+                        <li><a href="#extensions">Acrylic Extensions (₹2,000)</a></li>
+                        <li><a href="#extensions">3D Nail Art &amp; Chrome</a></li>
+                        <li><a href="#extensions">Russian Manicure &amp; Pedicure</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Studios in Vadodara</h4>
+                    <p><strong>Race Course Flagship:</strong> Near Inox, Race Course Road</p>
+                    <p><strong>Alkapuri Lounge:</strong> Old Padra Road, Alkapuri</p>
+                    <p class="footer-timing">By appointment only • 10:00 AM – 8:00 PM</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 High on Nails Atelier &amp; Academy. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="academy.html">Academy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20would%20like%20to%20inquire%20about%20your%20services%20and%20booking." class="floating-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+            <path d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.2-1.9A13.9 13.9 0 1 0 16 2zm0 25.5a11.6 11.6 0 0 1-5.9-1.6l-.4-.3-4.4 1.1 1.2-4.3-.3-.4a11.5 11.5 0 1 1 9.8 5.5zm6.4-8.6c-.3-.2-2-.9-2.3-1-.3-.2-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1a8.9 8.9 0 0 1-5.5-4.8c-.2-.4 0-.6.2-.8l.5-.6.3-.5c.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.3 3.3 1.5 3.5c.2.3 2.5 3.8 6.1 5.4.9.4 1.5.6 2 .8.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.4-.3-.7-.5z"/>
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

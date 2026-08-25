@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High on Nails | Luxury Nail Art, Extensions & Beauty Studio in Vadodara</title>
+    <meta name="description" content="Thoughtful nail art, immaculate gel & acrylic extensions, lash rituals and masterclass academy across Vadodara. High on Nails — Art, down to the last detail.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="High on Nails — Art, down to the last detail.">
+    <meta property="og:description" content="Thoughtful nail art, immaculate extensions, lashes and beauty rituals in Vadodara.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#E5D9CE">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Skip Link for Accessibility -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- LOADING SCREEN -->
+    <div id="loader" aria-hidden="true">
+        <div class="loader__inner">
+            <div class="loader__brand-mark">
+                <img src="assets/High on nails logo.png" alt="High on Nails Emblem" class="loader__angel">
+            </div>
+            <div class="loader__logo">
+                <span class="loader__script">High on</span>
+                <span class="loader__gothic">nails</span>
+            </div>
+            <div class="loader__bar"><div class="loader__bar-fill"></div></div>
+            <p class="loader__tagline">Vadodara's Premier Nail Studio</p>
+        </div>
+    </div>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor" id="cursor">
+        <div class="cursor__dot"></div>
+        <div class="cursor__ring"></div>
+    </div>
+
+    <!-- AMBIENT CANVAS -->
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="platform-header" id="siteHeader">
+        <div class="site-header">
+            <a href="#hero" class="brand platform-brand" aria-label="High on Nails home">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="assets/High on nails logo.png" alt="High on Nails" width="48" height="48">
+                </span>
+                <span class="brand-text">
+                    <b>High on</b>
+                    <small>Nails</small>
+                </span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Primary navigation">
+                <a href="about.html">About us</a>
+                <a href="services.html">Services &amp; Pricing</a>
+                <a href="contact.html">Studios</a>
+                <a href="academy.html">Academy</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a class="header-cta platform-header-cta" href="#booking">
+                Book appointment <span aria-hidden="true">↗</span>
+            </a>
+
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open site navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION DRAWER -->
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-header">
+            <span class="brand-text"><b>High on</b><small>Nails</small></span>
+            <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+            <a href="index.html" class="mobile-nav-item">Home</a>
+            <a href="about.html" class="mobile-nav-item">About us</a>
+            <a href="services.html" class="mobile-nav-item">Services &amp; Pricing</a>
+            <a href="contact.html" class="mobile-nav-item">Studios</a>
+            <a href="academy.html" class="mobile-nav-item">Academy</a>
+            <a href="gallery.html" class="mobile-nav-item">Gallery</a>
+            <a href="contact.html" class="mobile-nav-item">Contact</a>
+            <a href="#booking" class="mobile-nav-cta">Book appointment ↗</a>
+        </nav>
+    </div>
+
+    <!-- MAIN SCROLLABLE CONTENT -->
+    <main id="main">
+
+        <!-- ─── 01 HERO SECTION (With Interactive Video Circle) ─── -->
+        <section class="platform-hero" id="hero">
+            <div class="platform-hero-bg" aria-hidden="true"></div>
+            <div class="platform-hero-container">
+                <div class="platform-hero-content">
+                    <p class="platform-kicker">Vadodara's Premier Nail &amp; Beauty Studio</p>
+                    <h1 class="platform-hero-title">
+                        <span>Beauty at your</span>
+                        <em>Fingertips</em>
+                    </h1>
+                    <p class="platform-hero-copy">
+                        Art-led nails, bespoke extensions, lash rituals and career-focused education across Vadodara's most loved studios.
+                    </p>
+                    <div class="platform-hero-actions">
+                        <a class="platform-button platform-button-pink" href="#booking">Book appointment</a>
+                        <a class="platform-button platform-button-ghost" href="#services">Explore services</a>
+                    </div>
+                </div>
+
+                <!-- HERO CIRCLE VIDEO VISUAL -->
+                <div class="platform-hero-visual" id="heroVisual">
+                    <div class="hero-circle-wrapper">
+                        <!-- Decorative orbital rings -->
+                        <div class="hero-circle__ring hero-circle__ring--inner" aria-hidden="true"></div>
+                        <div class="hero-circle__ring hero-circle__ring--outer" aria-hidden="true"></div>
+                        
+                        <!-- Studio background in circle -->
+                        <div class="hero-circle__bg" id="heroCircleBg"></div>
+                        
+                        <!-- Canvas with live chroma-keyed video playback -->
+                        <canvas class="hero-circle__canvas" id="chromaCanvas"></canvas>
+                        
+                        <!-- Hidden Video Source -->
+                        <video class="hero-video-src" id="video" playsinline muted loop autoplay preload="auto">
+                            <source src="assets/Video%20Project%202%20(1).mp4" type="video/mp4">
+                        </video>
+
+                        <!-- Subtle live badge -->
+                        <div class="hero-circle__badge">
+                            <span class="live-pulse"></span> Live Studio Art
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── 02 STATS STRIP ─── -->
+        <section class="platform-stats" aria-label="High on Nails at a glance">
+            <div class="platform-stats-container">
+                <div class="stat-item">
+                    <span class="stat-icon" aria-hidden="true">✿</span>
+                    <p><strong>2</strong> Studios in Vadodara</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon" aria-hidden="true">◇</span>
+                    <p><strong>5</strong> Published menus</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon" aria-hidden="true">◷</span>
+                    <p><strong>100%</strong> Appointment-led</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon" aria-hidden="true">✦</span>
+                    <p><strong>12-day</strong> Masterclass Academy</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── 03 FEATURED STUDIOS / BRANCHES ─── -->
+        <section class="platform-section platform-branches" id="locations">
+            <div class="platform-heading">
+                <div>
+                    <p class="platform-kicker">Find your High on Nails</p>
+                    <h2>Our signature studios</h2>
+                </div>
+                <a href="#booking" class="platform-heading-link">View all 2 locations <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="platform-card-grid platform-branch-grid">
+                <!-- Branch 1: Race Course Road -->
+                <article class="platform-branch-card">
+                    <div class="platform-card-image">
+                        <img src="assets/studio-racecourse.jpg" alt="The arched backlit polish wall and travertine manicure bar at Race Course Road" loading="lazy">
+                        <span class="card-badge">Flagship studio</span>
+                    </div>
+                    <div class="platform-card-copy">
+                        <p class="branch-label">High on Nails</p>
+                        <h3>Race Course Road</h3>
+                        <ul class="branch-meta">
+                            <li>Race Course, Near Inox, Vadodara</li>
+                            <li>By appointment only · 10:00 AM–8:00 PM</li>
+                        </ul>
+                        <div class="branch-actions">
+                            <button type="button" class="btn-text-link studio-modal-trigger" data-studio="racecourse">View studio</button>
+                            <a href="https://maps.google.com/?q=Race+Course+Road+Vadodara+High+on+Nails" target="_blank" rel="noopener noreferrer" class="btn-text-link">Directions ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Branch 2: Alkapuri -->
+                <article class="platform-branch-card">
+                    <div class="platform-card-image">
+                        <img src="assets/studio-alkapuri.jpg" alt="The velvet pedicure lounge and custom brass fixtures at Alkapuri studio" loading="lazy">
+                        <span class="card-badge">Boutique lounge</span>
+                    </div>
+                    <div class="platform-card-copy">
+                        <p class="branch-label">High on Nails</p>
+                        <h3>Alkapuri Lounge</h3>
+                        <ul class="branch-meta">
+                            <li>Old Padra Road, Alkapuri, Vadodara</li>
+                            <li>By appointment only · 10:00 AM–8:00 PM</li>
+                        </ul>
+                        <div class="branch-actions">
+                            <button type="button" class="btn-text-link studio-modal-trigger" data-studio="alkapuri">View studio</button>
+                            <a href="https://maps.google.com/?q=Alkapuri+Vadodara+High+on+Nails" target="_blank" rel="noopener noreferrer" class="btn-text-link">Directions ↗</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ─── 04 SIGNATURE SERVICES ─── -->
+        <section class="platform-section platform-services" id="services">
+            <div class="platform-heading centered">
+                <div>
+                    <p class="platform-kicker">Made around you</p>
+                    <h2>Our signature services</h2>
+                    <p class="heading-sub">Precise technique, premium materials and a finish that feels personal.</p>
+                </div>
+            </div>
+
+            <div class="platform-service-layout">
+                <!-- Sidebar Category Selector -->
+                <aside class="service-categories" aria-label="Service categories">
+                    <p class="category-heading">Categories</p>
+                    <button type="button" class="category-btn active" data-category="all">All Services <span>›</span></button>
+                    <button type="button" class="category-btn" data-category="extensions">Nail extensions <span>›</span></button>
+                    <button type="button" class="category-btn" data-category="manicure">Manicure &amp; pedicure <span>›</span></button>
+                    <button type="button" class="category-btn" data-category="lashes">Lashes &amp; lifts <span>›</span></button>
+                    <button type="button" class="category-btn" data-category="nailart">Bespoke nail art <span>›</span></button>
+                </aside>
+
+                <!-- Service Cards Grid -->
+                <div class="platform-service-grid" id="serviceGrid">
+                    <!-- Service 1 -->
+                    <article class="service-card" data-cat="extensions">
+                        <div class="platform-service-image">
+                            <img src="assets/service-gel.jpg" alt="Full set gel extensions with glazed almond finish" loading="lazy">
+                        </div>
+                        <div class="service-card-meta">
+                            <h3>Full set gel extensions</h3>
+                            <p class="service-price">From ₹2,500</p>
+                        </div>
+                    </article>
+
+                    <!-- Service 2 -->
+                    <article class="service-card" data-cat="extensions">
+                        <div class="platform-service-image">
+                            <img src="assets/service-acrylic.jpg" alt="Long sculpted acrylic extensions with baby boomer ombre" loading="lazy">
+                        </div>
+                        <div class="service-card-meta">
+                            <h3>Acrylic sculpted extensions</h3>
+                            <p class="service-price">From ₹2,000</p>
+                        </div>
+                    </article>
+
+                    <!-- Service 3 -->
+                    <article class="service-card" data-cat="nailart">
+                        <div class="platform-service-image">
+                            <img src="assets/service-art.jpg" alt="Custom 3D micro gold flowers and pearl nail art" loading="lazy">
+                        </div>
+                        <div class="service-card-meta">
+                            <h3>Custom 3D &amp; chrome nail art</h3>
+                            <p class="service-price">From ₹25 / nail</p>
+                        </div>
+                    </article>
+
+                    <!-- Service 4 -->
+                    <article class="service-card" data-cat="manicure">
+                        <div class="platform-service-image">
+                            <img src="assets/service-russian.jpg" alt="Russian dry diamond e-file manicure" loading="lazy">
+                        </div>
+                        <div class="service-card-meta">
+                            <h3>Signature Russian manicure</h3>
+                            <p class="service-price">From ₹900</p>
+                        </div>
+                    </article>
+
+                    <!-- Service 5 -->
+                    <article class="service-card" data-cat="manicure">
+                        <div class="platform-service-image">
+                            <img src="assets/service-pedicure.jpg" alt="Botanical rose petal spa pedicure lounge experience" loading="lazy">
+                        </div>
+                        <div class="service-card-meta">
+                            <h3>Botanical spa pedicure</h3>
+                            <p class="service-price">From ₹1,200</p>
+                        </div>
+                    </article>
+
+                    <!-- Service 6 -->
+                    <article class="service-card" data-cat="lashes">
+                        <div class="platform-service-image">
+                            <img src="assets/service-lash.jpg" alt="Volume eyelash extensions applied seamlessly" loading="lazy">
+                        </div>
+                        <div class="service-card-meta">
+                            <h3>Volume eyelash extensions</h3>
+                            <p class="service-price">From ₹2,800</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="platform-center">
+                <a href="menu.html" class="platform-button platform-button-pink">Explore Full Menu &amp; Prices ↗</a>
+                <small class="disclaimer-text">Published branch prices vary by studio. Final details are confirmed when you book.</small>
+            </div>
+        </section>
+
+        <!-- ─── 05 PORTFOLIO & GALLERY ─── -->
+        <section class="platform-section platform-work" id="gallery">
+            <div class="platform-heading centered">
+                <div>
+                    <p class="platform-kicker">Before &amp; after the appointment</p>
+                    <h2>Our work speaks</h2>
+                </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="platform-pills" aria-label="Featured gallery categories">
+                <button type="button" class="pill-btn active" data-filter="all">All</button>
+                <button type="button" class="pill-btn" data-filter="art">Nail art</button>
+                <button type="button" class="pill-btn" data-filter="extensions">Extensions</button>
+                <button type="button" class="pill-btn" data-filter="minimal">Minimal</button>
+                <button type="button" class="pill-btn" data-filter="editorial">Editorial</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="platform-work-grid" id="galleryGrid">
+                <div class="work-card" data-tag="art" data-img="assets/work-cherry.jpg" data-caption="Gingham check almond extensions with micro painted strawberries">
+                    <img src="assets/work-cherry.jpg" alt="Gingham check almond extensions with strawberries" loading="lazy">
+                    <span class="work-num">01</span>
+                </div>
+
+                <div class="work-card" data-tag="editorial" data-img="assets/work-chrome.jpg" data-caption="Coffin extensions in cocoa gloss with champagne chrome reflection">
+                    <img src="assets/work-chrome.jpg" alt="Coffin extensions in cocoa gloss and champagne chrome" loading="lazy">
+                    <span class="work-num">02</span>
+                </div>
+
+                <div class="work-card" data-tag="minimal" data-img="assets/work-floral.jpg" data-caption="Porcelain blue floral micro French tips with gold dot accents">
+                    <img src="assets/work-floral.jpg" alt="Porcelain blue floral French tips" loading="lazy">
+                    <span class="work-num">03</span>
+                </div>
+
+                <div class="work-card" data-tag="extensions" data-img="assets/service-gel.jpg" data-caption="Glazed donut chrome almond gel extensions">
+                    <img src="assets/service-gel.jpg" alt="Glazed donut chrome almond gel extensions" loading="lazy">
+                    <span class="work-num">04</span>
+                </div>
+
+                <div class="work-card" data-tag="art" data-img="assets/service-art.jpg" data-caption="Sculpted 3D gold plumeria flowers and pearl drops on sheer nude">
+                    <img src="assets/service-art.jpg" alt="3D gold flowers and pearls nail art" loading="lazy">
+                    <span class="work-num">05</span>
+                </div>
+
+                <div class="work-card" data-tag="editorial" data-img="assets/service-lash.jpg" data-caption="Luxe hybrid volume lash extensions">
+                    <img src="assets/service-lash.jpg" alt="Luxe hybrid volume lash extensions" loading="lazy">
+                    <span class="work-num">06</span>
+                </div>
+            </div>
+
+            <div class="platform-center">
+                <a href="gallery.html" class="platform-button platform-button-pink">Explore Full Lookbook Gallery ↗</a>
+            </div>
+        </section>
+
+        <!-- ─── 06 ACADEMY SECTION ─── -->
+        <section class="platform-academy" id="academy">
+            <div class="platform-academy-copy">
+                <p class="platform-kicker">High on Nails Academy</p>
+                <h2>Learn the craft.<br>Build the career.</h2>
+                <p>A focused 12-day professional masterclass program spanning foundations, acrylic and gel sculpting, 3D nail art, salon hygiene, client retention and government-recognized certification.</p>
+                <ul class="academy-points">
+                    <li>✦ Private batch · strictly up to 6 students</li>
+                    <li>✦ Complete professional toolkit &amp; practice material included</li>
+                    <li>✦ Live model practice &amp; hands-on examination</li>
+                    <li>✦ Published course fee · ₹35,000 (Early Bird Offer)</li>
+                </ul>
+                <div class="platform-academy-actions" style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px;">
+                    <a href="academy.html" class="platform-button platform-button-pink">Masterclass Details &amp; Discounts ↗</a>
+                    <button type="button" class="platform-button platform-button-ghost" id="openAcademyModalBtn">Quick Syllabus Modal</button>
+                </div>
+            </div>
+            <div class="platform-academy-image">
+                <img src="assets/academy-class.jpg" alt="Students learning gel nail sculpting at High on Nails Academy Vadodara" loading="lazy">
+            </div>
+        </section>
+
+        <!-- ─── 08 ARTISTRY & CREDENTIALS ─── -->
+        <section class="platform-credentials platform-section" id="about">
+            <div class="platform-credentials-copy">
+                <p class="platform-kicker">Beyond the studio</p>
+                <h2>Artistry with a wider point of view.</h2>
+                <p>Lead artist and educator bringing national competitions, international technical judging, and global industry standards back into our Vadodara studio and Academy.</p>
+                <div class="platform-credential-points">
+                    <span>International judging panel</span>
+                    <span>2nd place · Advanced Salon Nail Art</span>
+                    <span>Live technical assessment</span>
+                </div>
+                <a class="platform-button platform-button-dark" href="#booking">Book with master artists</a>
+            </div>
+
+            <div class="platform-credentials-collage">
+                <figure class="credential-feature">
+                    <img src="assets/credentials-judging.jpg" alt="Master nail artist at the International Beauty Masters judging panel" loading="lazy">
+                    <figcaption>International judging panel</figcaption>
+                </figure>
+                <figure class="credential-sub">
+                    <img src="assets/service-art.jpg" alt="Award winning 3D sculpted nail art" loading="lazy">
+                    <figcaption>Competition recognized</figcaption>
+                </figure>
+                <figure class="credential-sub">
+                    <img src="assets/service-gel.jpg" alt="Precision gel apex sculpting" loading="lazy">
+                    <figcaption>Technique under scrutiny</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ─── 09 WHY CLIENTS RETURN (THE STANDARD) ─── -->
+        <section class="platform-proof platform-section">
+            <div class="platform-heading centered">
+                <div>
+                    <p class="platform-kicker">The High on Nails standard</p>
+                    <h2>Why clients return</h2>
+                </div>
+            </div>
+            <div class="platform-proof-grid">
+                <article class="proof-card">
+                    <span class="proof-num">01</span>
+                    <h3>Hygiene first</h3>
+                    <p>Autoclave-sterilized tools, single-use files and buffers, and spotless luxury comfort built into every visit.</p>
+                </article>
+                <article class="proof-card">
+                    <span class="proof-num">02</span>
+                    <h3>Artists who listen</h3>
+                    <p>A thorough 1-on-1 consultation before colour, length, cuticle treatment or nail art style is chosen.</p>
+                </article>
+                <article class="proof-card">
+                    <span class="proof-num">03</span>
+                    <h3>Details that last</h3>
+                    <p>Flawless apex structure, zero lifting guarantee for 4+ weeks, and dedicated aftercare oil kits.</p>
+                </article>
+                <article class="proof-card">
+                    <span class="proof-num">04</span>
+                    <h3>One shared standard</h3>
+                    <p>A consistent, immaculate High on Nails luxury experience across all studios in Vadodara.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ─── 10 APPOINTMENT BOOKING PLANNER ─── -->
+        <section class="platform-booking platform-section" id="booking">
+            <div class="platform-booking-main">
+                <div class="platform-heading">
+                    <div>
+                        <p class="platform-kicker">Appointment</p>
+                        <h2>Book your High on Nails</h2>
+                        <p class="heading-sub">Choose your preferred service, studio, and time to continue with a pre-filled WhatsApp enquiry.</p>
+                    </div>
+                </div>
+
+                <div class="booking-planner">
+                    <form class="planner-grid" id="bookingForm" onsubmit="event.preventDefault();">
+                        <label class="planner-field">
+                            <span>01 · Service</span>
+                            <select id="bookService">
+                                <option value="Gel nail extensions" selected>Gel nail extensions (From ₹2,500)</option>
+                                <option value="Acrylic extensions">Acrylic sculpted extensions (From ₹2,000)</option>
+                                <option value="Custom 3D nail art">Custom 3D &amp; chrome art (From ₹25 / nail)</option>
+                                <option value="Signature Russian manicure">Signature Russian manicure (From ₹1,000)</option>
+                                <option value="Botanical spa pedicure">Botanical spa pedicure (From ₹1,200)</option>
+                                <option value="Volume eyelash extensions">Volume eyelash extensions (From ₹2,500)</option>
+                                <option value="12-Day Academy Masterclass">12-Day Academy Masterclass (₹35,000)</option>
+                            </select>
+                        </label>
+
+                        <label class="planner-field">
+                            <span>02 · Studio</span>
+                            <select id="bookStudio">
+                                <option value="Race Course Road (Flagship)" selected>Race Course Road (Flagship)</option>
+                                <option value="Alkapuri Boutique Lounge">Alkapuri Boutique Lounge</option>
+                            </select>
+                        </label>
+
+                        <label class="planner-field">
+                            <span>03 · Preferred time</span>
+                            <select id="bookTime">
+                                <option value="Today">Today</option>
+                                <option value="Tomorrow">Tomorrow</option>
+                                <option value="This weekend">This weekend</option>
+                                <option value="Next week">Next week</option>
+                                <option value="I'm flexible" selected>I'm flexible</option>
+                            </select>
+                        </label>
+
+                        <label class="planner-field">
+                            <span>04 · Your name</span>
+                            <input type="text" id="bookName" maxlength="80" autocomplete="name" placeholder="Full name">
+                        </label>
+
+                        <label class="planner-field">
+                            <span>05 · Phone</span>
+                            <input type="tel" id="bookPhone" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="Phone number">
+                        </label>
+
+                        <label class="planner-field planner-note">
+                            <span>06 · Anything we should know?</span>
+                            <textarea id="bookNotes" maxlength="300" placeholder="Nail art ideas, extension removal, occasion or timing…"></textarea>
+                        </label>
+                    </form>
+
+                    <div class="planner-submit">
+                        <p class="submit-disclaimer">Your selections open as a pre-filled WhatsApp message. Nothing is stored on this website.</p>
+                        <a class="button button-dark" id="whatsappSubmitBtn" href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer">
+                            Continue on WhatsApp <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help & Direct Contact Sidebar -->
+            <aside class="platform-help" id="contact">
+                <p class="help-kicker">Need help?</p>
+                <h2>We're here for you.</h2>
+                <a href="tel:+919737888872" class="help-link">
+                    Call<br><strong>+91 97378 88872</strong>
+                </a>
+                <a href="mailto:contact@highonnails.com" class="help-link">
+                    Email<br><strong>contact@highonnails.com</strong>
+                </a>
+                <div class="help-item">
+                    <span>Visits</span>
+                    <strong>By appointment only</strong>
+                </div>
+                <a class="platform-button platform-button-light" href="https://wa.me/919737888872" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            </aside>
+        </section>
+
+        <!-- ─── 11 WEBSITE FEATURE STRIP ─── -->
+        <section class="platform-feature-strip" aria-label="Website features">
+            <div class="feature-strip-item">
+                <span aria-hidden="true">✦</span>
+                <p><strong>Two local studios</strong><small>Race Course &amp; Alkapuri</small></p>
+            </div>
+            <div class="feature-strip-item">
+                <span aria-hidden="true">◇</span>
+                <p><strong>Branch menus</strong><small>Published studio pricing</small></p>
+            </div>
+            <div class="feature-strip-item">
+                <span aria-hidden="true">▣</span>
+                <p><strong>Gallery &amp; portfolio</strong><small>Explore authentic work</small></p>
+            </div>
+            <div class="feature-strip-item">
+                <span aria-hidden="true">⌂</span>
+                <p><strong>Academy &amp; courses</strong><small>12-day masterclass training</small></p>
+            </div>
+            <div class="feature-strip-item">
+                <span aria-hidden="true">◉</span>
+                <p><strong>WhatsApp booking</strong><small>Connect with the team</small></p>
+            </div>
+            <div class="feature-strip-item">
+                <span aria-hidden="true">↗</span>
+                <p><strong>Career enquiries</strong><small>Grow with High on Nails</small></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="platform-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="brand-mark brand-mark-light" aria-hidden="true">
+                    <img src="assets/High on nails logo.png" alt="High on Nails" width="38" height="38">
+                </span>
+                <h2>High on Nails</h2>
+                <p>Vadodara's premier luxury nail art atelier and career-building academy. Setting the standard in artistry, hygiene, and education.</p>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/highonnailsstudiostudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram ↗</a>
+                    <a href="https://wa.me/919737888872" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WhatsApp ↗</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <p class="footer-col-title">Navigation</p>
+                <a href="index.html">Home</a>
+                <a href="about.html">About us</a>
+                <a href="services.html">Services &amp; Pricing</a>
+                <a href="academy.html">Academy Masterclass</a>
+                <a href="gallery.html">Portfolio Gallery</a>
+                <a href="contact.html">Studios &amp; Contact</a>
+            </div>
+
+            <div class="footer-column">
+                <p class="footer-col-title">Direct Concierge</p>
+                <a href="tel:+919737888872">+91 97378 88872</a>
+                <a href="mailto:contact@highonnails.com">contact@highonnails.com</a>
+                <a href="https://wa.me/919737888872" target="_blank" rel="noopener noreferrer">WhatsApp Booking ↗</a>
+                <a href="#booking">Book Appointment</a>
+                <a href="contact.html">Studio Timings</a>
+            </div>
+
+            <div class="footer-column">
+                <p class="footer-col-title">Studios in Vadodara</p>
+                <span><strong>Race Course Flagship:</strong> Near Inox</span>
+                <span><strong>Alkapuri Lounge:</strong> Old Padra Road</span>
+                <span class="footer-timing">By appointment only • 10:00 AM–8:00 PM</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 High on Nails Studio &amp; Academy. All rights reserved.</span>
+            <span class="footer-legal">
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="academy.html">Academy</a>
+                <a href="contact.html">Contact</a>
+            </span>
+        </div>
+    </footer>
+
+    <!-- ─── MODAL: FULL PRICE MENU ─── -->
+    <div class="site-modal" id="menuModal" aria-hidden="true" role="dialog">
+        <div class="modal-backdrop" id="menuModalBackdrop"></div>
+        <div class="modal-dialog modal-dialog--menu">
+            <button class="modal-close" id="menuModalClose" aria-label="Close menu">&times;</button>
+            <div class="modal-header">
+                <p class="platform-kicker">Published Studio Menu</p>
+                <h2>High on Nails Menu &amp; Pricing</h2>
+                <p>Honest, transparent pricing for all services across our Vadodara locations.</p>
+            </div>
+            <div class="modal-body">
+                <div class="menu-section">
+                    <h3>Nail Extensions &amp; Overlays</h3>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Full Set Gel Extensions</strong>
+                            <p>Sculpted soft/hard gel with cuticle care &amp; single tone finish</p>
+                        </div>
+                        <span>₹2,500</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Acrylic Sculpted Extensions</strong>
+                            <p>Durable powder acrylic with tips or form sculpting</p>
+                        </div>
+                        <span>₹2,000</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Gel Overlay on Natural Nails</strong>
+                            <p>Builder gel overlay for strength &amp; flawless natural growth</p>
+                        </div>
+                        <span>₹1,500</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Extension Refill / Infill</strong>
+                            <p>3-4 week rebalance, reshape &amp; fresh color application</p>
+                        </div>
+                        <span>₹1,400</span>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <h3>Bespoke Nail Art Tiers</h3>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Tier 1: Minimalist Chrome &amp; French</strong>
+                            <p>Glazed chrome, micro French tips, foil accents, dots</p>
+                        </div>
+                        <span>₹25 / nail</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Tier 2: Detailed Hand-Painted Art</strong>
+                            <p>Gingham checks, floral bouquets, marble, ombre, chrome lines</p>
+                        </div>
+                        <span>₹50 / nail</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Tier 3: 3D Sculpted &amp; Crystal Art</strong>
+                            <p>3D acrylic flowers, Swarovski crystals, metallic charms, gems</p>
+                        </div>
+                        <span>₹100 / nail</span>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <h3>Manicure &amp; Pedicure Rituals</h3>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Signature Russian Dry Manicure</strong>
+                            <p>Flawless e-file cuticle detailing, shape, buff &amp; gel polish</p>
+                        </div>
+                        <span>₹1,000</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Botanical Spa Pedicure Lounge</strong>
+                            <p>Rose petal foot bath, exfoliation scrub, massage &amp; gel color</p>
+                        </div>
+                        <span>₹1,200</span>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <h3>Lashes &amp; Lifts</h3>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Classic / Hybrid Lash Extensions</strong>
+                            <p>Individual lightweight lash fans for natural flutter</p>
+                        </div>
+                        <span>₹2,500</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>Keratin Lash Lift &amp; Tint</strong>
+                            <p>Natural lash curling treatment lasting 6–8 weeks</p>
+                        </div>
+                        <span>₹1,800</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="#booking" class="platform-button platform-button-pink" id="menuBookBtn">Book chosen service ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── MODAL: ACADEMY SYLLABUS ─── -->
+    <div class="site-modal" id="academyModal" aria-hidden="true" role="dialog">
+        <div class="modal-backdrop" id="academyModalBackdrop"></div>
+        <div class="modal-dialog">
+            <button class="modal-close" id="academyModalClose" aria-label="Close">&times;</button>
+            <div class="modal-header">
+                <p class="platform-kicker">12-Day Masterclass</p>
+                <h2>High on Nails Academy Curriculum</h2>
+                <p>Everything you need to step into the industry with confidence and certified expertise.</p>
+            </div>
+            <div class="modal-body">
+                <div class="curriculum-list">
+                    <div class="curriculum-day">
+                        <span class="day-badge">Day 1–2</span>
+                        <div>
+                            <strong>Nail Anatomy, Sanitation &amp; E-File Prep</strong>
+                            <p>Autoclave sterilization, Russian dry manicure techniques, cuticle prep without trauma.</p>
+                        </div>
+                    </div>
+                    <div class="curriculum-day">
+                        <span class="day-badge">Day 3–5</span>
+                        <div>
+                            <strong>Gel &amp; Acrylic Tip Sculpting</strong>
+                            <p>Form tailoring, apex architecture, pinch technique, filing and shaping for Almond, Coffin, Square.</p>
+                        </div>
+                    </div>
+                    <div class="curriculum-day">
+                        <span class="day-badge">Day 6–8</span>
+                        <div>
+                            <strong>Advanced Nail Art Masterclass</strong>
+                            <p>Micro French lines, chrome rubbing, blooming gel, marble, 3D acrylic sculpting &amp; pearl setting.</p>
+                        </div>
+                    </div>
+                    <div class="curriculum-day">
+                        <span class="day-badge">Day 9–10</span>
+                        <div>
+                            <strong>Lash Lift, Infill Maintenance &amp; Safe Removal</strong>
+                            <p>Non-damaging removal techniques, infill rebalancing, lash lift &amp; tint procedures.</p>
+                        </div>
+                    </div>
+                    <div class="curriculum-day">
+                        <span class="day-badge">Day 11–12</span>
+                        <div>
+                            <strong>Live Model Practical Exam &amp; Certification</strong>
+                            <p>Full set execution under examination conditions, salon pricing, photography, and certificate handover.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails%2C%20I%20am%20interested%20in%20the%2012-Day%20Academy%20Masterclass.%20Please%20share%20upcoming%20batch%20dates." target="_blank" rel="noopener noreferrer" class="platform-button platform-button-pink">
+                    Enquire on WhatsApp ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── MODAL: GALLERY LIGHTBOX ─── -->
+    <div class="site-modal" id="lightboxModal" aria-hidden="true" role="dialog">
+        <div class="modal-backdrop" id="lightboxBackdrop"></div>
+        <div class="modal-dialog modal-dialog--lightbox">
+            <button class="modal-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+            <div class="lightbox-content">
+                <img src="" alt="Nail Art Showcase" id="lightboxImg">
+                <p class="lightbox-caption" id="lightboxCaption"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── FLOATING WHATSAPP BUTTON ─── -->
+    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails%2C%20I%20would%20like%20to%20inquire%20about%20an%20appointment." target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+            <path d="M16 0C7.163 0 0 7.163 0 16c0 2.825.736 5.48 2.022 7.788L.68 31.32l7.734-1.32A15.93 15.93 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm8.28 22.615c-.347.973-1.71 1.785-2.793 2.02-.74.16-1.706.29-4.953-1.055-4.153-1.72-6.83-5.93-7.037-6.208-.2-.278-1.687-2.247-1.687-4.285 0-2.038 1.066-3.04 1.447-3.454.38-.414.827-.52 1.102-.52.277 0 .553.003.796.015.255.012.6-.096.938.718.347.814 1.185 2.894 1.288 3.102.104.208.173.45.035.727-.138.277-.208.45-.415.693-.207.243-.437.543-.624.73-.207.207-.423.433-.182.848.242.415 1.076 1.77 2.308 2.868 1.584 1.412 2.92 1.85 3.335 2.057.415.207.658.173.9-.104.242-.277 1.038-1.21 1.315-1.626.277-.415.553-.346.934-.207.38.138 2.42 1.142 2.835 1.35.415.207.692.31.796.484.103.173.103 1.003-.244 1.976z"/>
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

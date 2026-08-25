@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Lookbook & Nail Art Gallery | High on Nails Vadodara</title>
+    <meta name="description" content="Explore our client portfolio lookbook featuring bespoke 3D chrome nail art, French tips, bridal sets, and almond extensions from High on Nails studios in Vadodara.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage gallery-page">
+
+    <!-- AMBIENT PARTICLES -->
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- SITE HEADER -->
+    <header class="platform-header" id="siteHeader">
+        <div class="site-header">
+            <a href="index.html" class="brand platform-brand" aria-label="High on Nails home">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="assets/High on nails logo.png" alt="High on Nails" width="48" height="48">
+                </span>
+                <span class="brand-text">
+                    <b>High on</b>
+                    <small>Nails</small>
+                </span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Primary navigation">
+                <a href="about.html">About us</a>
+                <a href="services.html">Services &amp; Pricing</a>
+                <a href="contact.html">Studios</a>
+                <a href="academy.html">Academy</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a class="header-cta platform-header-cta" href="index.html#booking">
+                Book appointment <span aria-hidden="true">↗</span>
+            </a>
+
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open site navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE DRAWER -->
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-header">
+            <span class="brand-text"><b>High on</b><small>Nails</small></span>
+            <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+            <a href="index.html" class="mobile-nav-item">Home</a>
+            <a href="about.html" class="mobile-nav-item">About us</a>
+            <a href="services.html" class="mobile-nav-item">Services &amp; Menu</a>
+            <a href="academy.html" class="mobile-nav-item">Academy Masterclass</a>
+            <a href="gallery.html" class="mobile-nav-item active">Gallery Lookbook</a>
+            <a href="contact.html" class="mobile-nav-item">Studios &amp; Contact</a>
+            <a href="index.html#booking" class="mobile-nav-cta">Book appointment ↗</a>
+        </nav>
+    </div>
+
+    <main id="main">
+
+        <!-- ─── 01 GALLERY HERO ─── -->
+        <section class="subpage-hero">
+            <div class="subpage-hero-bg" style="background-image: url('assets/hero-aesthetic-bg.jpg');"></div>
+            <div class="subpage-hero-container">
+                <div class="subpage-badge">
+                    <span class="subpage-badge-dot"></span>
+                    <span>STUDIO PORTFOLIO &amp; ARCHIVE</span>
+                </div>
+                <h1 class="subpage-hero-title">
+                    Our Work Speaks.<br>
+                    <em>The Lookbook.</em>
+                </h1>
+                <p class="subpage-hero-subtitle">
+                    Every design created in our Vadodara ateliers is 100% custom-sculpted. Browse recent client sets across bridal, editorial chrome, and minimalist aesthetics.
+                </p>
+            </div>
+        </section>
+
+        <!-- ─── 02 FILTERABLE GALLERY ─── -->
+        <section class="gallery-full-section">
+            <div class="platform-section-inner">
+                <!-- Filters -->
+                <div class="gallery-filters" id="galleryFilters">
+                    <button class="gallery-filter-pill active" data-filter="all">All Designs</button>
+                    <button class="gallery-filter-pill" data-filter="art">3D &amp; Chrome Art</button>
+                    <button class="gallery-filter-pill" data-filter="extensions">Sculpted Extensions</button>
+                    <button class="gallery-filter-pill" data-filter="minimal">Bridal &amp; Minimal</button>
+                    <button class="gallery-filter-pill" data-filter="editorial">Editorial Couture</button>
+                </div>
+
+                <!-- Grid -->
+                <div class="platform-gallery-grid" id="galleryGrid">
+                    <div class="gallery-card" data-category="art extensions" data-src="assets/work-cherry.jpg" data-caption="Gingham Strawberry Almond Extensions with Gold Foil">
+                        <span class="gallery-card-num">01</span>
+                        <img src="assets/work-cherry.jpg" alt="Gingham Strawberry Almond Extensions" loading="lazy">
+                        <div class="gallery-card-overlay">
+                            <h4>Gingham Strawberry Almond</h4>
+                            <p>Hand-painted gingham micro art on sculpted almond extensions</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-category="art editorial" data-src="assets/work-chrome.jpg" data-caption="Cocoa Gloss & Champagne Mirror Chrome Coffin Nails">
+                        <span class="gallery-card-num">02</span>
+                        <img src="assets/work-chrome.jpg" alt="Cocoa Gloss Chrome Coffin Nails" loading="lazy">
+                        <div class="gallery-card-overlay">
+                            <h4>Cocoa Gloss &amp; Champagne Chrome</h4>
+                            <p>Deep espresso aura with molten gold chrome French line accents</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-category="minimal bridal" data-src="assets/work-floral.jpg" data-caption="Porcelain Blue Floral French Tips Bridal Nails">
+                        <span class="gallery-card-num">03</span>
+                        <img src="assets/work-floral.jpg" alt="Porcelain Blue Floral French Tips" loading="lazy">
+                        <div class="gallery-card-overlay">
+                            <h4>Porcelain Blue Floral Bridal</h4>
+                            <p>Delicate hand-painted botanical French tips on soft milky nude base</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-category="extensions minimal" data-src="assets/service-gel.jpg" data-caption="Glazed Donut Almond Gel Extensions">
+                        <span class="gallery-card-num">04</span>
+                        <img src="assets/service-gel.jpg" alt="Glazed Donut Gel Extensions" loading="lazy">
+                        <div class="gallery-card-overlay">
+                            <h4>Glazed Donut Almond Extensions</h4>
+                            <p>Ultra-glossy pearl chrome powder finish on sculpted soft gel</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-category="art editorial" data-src="assets/service-art.jpg" data-caption="3D Sculpted Gold Flowers & Pearl Drops">
+                        <span class="gallery-card-num">05</span>
+                        <img src="assets/service-art.jpg" alt="3D Sculpted Gold Flowers" loading="lazy">
+                        <div class="gallery-card-overlay">
+                            <h4>3D Sculpted Couture Flowers</h4>
+                            <p>Hand-carved solid gel florals, metallic beads and freshwater pearl drops</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-category="minimal" data-src="assets/service-lash.jpg" data-caption="Hybrid Volume Lash Extensions Portrait">
+                        <span class="gallery-card-num">06</span>
+                        <img src="assets/service-lash.jpg" alt="Hybrid Lash Extensions" loading="lazy">
+                        <div class="gallery-card-overlay">
+                            <h4>Hybrid Volume Lash Ritual</h4>
+                            <p>Featherlight silk lash sets styled to complement custom nail sets</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIGHTBOX MODAL -->
+                <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog">
+                    <div class="gallery-lightbox-overlay" id="lightboxOverlay"></div>
+                    <div class="gallery-lightbox-container">
+                        <button class="gallery-lightbox-close" id="lightboxClose" aria-label="Close image">&times;</button>
+                        <img src="" alt="High on Nails Fullscreen Portfolio" id="lightboxImg">
+                        <p class="gallery-lightbox-caption" id="lightboxCaption"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── 03 BOOKING CTA STRIP ─── -->
+        <section class="services-cta-section">
+            <div class="platform-section-inner">
+                <div class="cta-banner-box">
+                    <h2>Like What You See?</h2>
+                    <p>Bring your dream reference photo or let our master artists design a custom set for you.</p>
+                    <div class="cta-banner-actions">
+                        <a href="index.html#booking" class="platform-button platform-button-pink">Book Your Set ↗</a>
+                        <a href="https://wa.me/919737888872" class="platform-button platform-button-light" target="_blank" rel="noopener">Send Inspo on WhatsApp ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ─── RICH SITE FOOTER ─── -->
+    <footer class="platform-footer">
+        <div class="platform-footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <div class="brand">
+                        <div class="brand-mark">
+                            <img src="assets/High on nails logo.png" alt="High on Nails Emblem">
+                        </div>
+                        <div class="brand-text">
+                            <b>High on</b>
+                            <small>NAILS</small>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        Vadodara's premier luxury nail art atelier and career-building academy. Setting the standard in artistry, hygiene, and education.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services &amp; Pricing</a></li>
+                        <li><a href="academy.html">Academy Masterclass</a></li>
+                        <li><a href="gallery.html">Portfolio Gallery</a></li>
+                        <li><a href="contact.html">Studios &amp; Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Follow Our Journey</h4>
+                    <p>Daily client sets and BTS on Instagram:</p>
+                    <a href="https://www.instagram.com/highonnailsstudiostudio/" class="footer-wa-btn" target="_blank" rel="noopener">@highonnails on Instagram ↗</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Studios in Vadodara</h4>
+                    <p><strong>Race Course Flagship:</strong> Near Inox, Race Course Road</p>
+                    <p><strong>Alkapuri Lounge:</strong> Old Padra Road, Alkapuri</p>
+                    <p class="footer-timing">By appointment only • 10:00 AM – 8:00 PM</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 High on Nails Atelier &amp; Academy. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="academy.html">Academy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/919737888872?text=Hi%20High%20on%20Nails!%20I%20am%20looking%20at%20your%20gallery%20and%20would%20like%20to%20book%20a%20set." class="floating-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+            <path d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.2-1.9A13.9 13.9 0 1 0 16 2zm0 25.5a11.6 11.6 0 0 1-5.9-1.6l-.4-.3-4.4 1.1 1.2-4.3-.3-.4a11.5 11.5 0 1 1 9.8 5.5zm6.4-8.6c-.3-.2-2-.9-2.3-1-.3-.2-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1a8.9 8.9 0 0 1-5.5-4.8c-.2-.4 0-.6.2-.8l.5-.6.3-.5c.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.3 3.3 1.5 3.5c.2.3 2.5 3.8 6.1 5.4.9.4 1.5.6 2 .8.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.4-.3-.7-.5z"/>
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
