@@ -66,13 +66,26 @@ html {
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.6;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
 }
 
 body {
     background-color: var(--bg-main);
     color: var(--text-charcoal);
     overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
     position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
 }
 
 img, video {
@@ -249,9 +262,10 @@ button {
 #ambientCanvas,
 .ambient-canvas {
     position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     z-index: 0;
     opacity: 0.25;
@@ -870,27 +884,34 @@ button {
 }
 .branch-actions {
     display: flex;
-    gap: 20px;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 8px;
 }
 .btn-text-link {
     font-family: var(--font-ui);
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 600;
-    color: var(--text-black);
-    position: relative;
-    padding-bottom: 2px;
-}
-.btn-text-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 1.5px;
-    background: var(--pink);
+    color: var(--text-charcoal);
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    transition: all 0.25s var(--ease-out);
+    white-space: nowrap;
+    width: fit-content;
 }
 .btn-text-link:hover {
-    color: var(--pink);
+    background: var(--pink);
+    color: var(--white);
+    border-color: var(--pink);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(212, 131, 139, 0.25);
 }
 
 /* ─── 04 SIGNATURE SERVICES ─── */
@@ -1206,80 +1227,67 @@ button {
     color: var(--pink);
     transform: scale(1.15);
 }
-.gallery-lightbox-container img {
-    max-height: 72vh;
-    width: auto;
-    max-width: 100%;
-    border-radius: var(--radius-md);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    margin: 0 auto;
-}
-.gallery-lightbox-caption {
-    font-family: var(--font-heading);
-    font-size: 18px;
-    color: var(--bg-main);
-    margin-top: 16px;
-    letter-spacing: 0.5px;
-}
-
-@media (max-width: 992px) {
-    .platform-work-grid,
-    .platform-gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-    }
-    .work-card,
-    .gallery-card {
-        height: 320px;
-    }
-}
-@media (max-width: 600px) {
-    .platform-work-grid,
-    .platform-gallery-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-    .work-card,
-    .gallery-card {
-        height: 300px;
-    }
-}
-
-/* ─── 07 ACADEMY SECTION ─── */
+/* ─── 07 ACADEMY SECTION (HOMEPAGE) ─── */
 .platform-academy {
     max-width: 1360px;
-    margin: 0 auto;
-    padding: 90px 28px;
+    margin: 40px auto 70px;
+    padding: 60px 48px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FAF5F2 100%);
+    border: 1.5px solid var(--pink-border);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 16px 40px rgba(212, 131, 139, 0.08);
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 50px;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
     align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+.platform-academy::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 131, 139, 0.15) 0%, transparent 70%);
+    pointer-events: none;
 }
 .platform-academy-copy h2 {
     font-family: var(--font-display);
-    font-size: clamp(30px, 4vw, 44px);
+    font-size: clamp(28px, 3.8vw, 42px);
     font-weight: 700;
     color: var(--text-black);
     line-height: 1.15;
-    margin-bottom: 18px;
+    margin: 8px 0 14px;
 }
 .platform-academy-copy p {
-    font-size: 16px;
+    font-size: 15px;
     color: var(--text-body);
     line-height: 1.65;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 .academy-points {
     list-style: none;
-    margin-bottom: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
 }
 .academy-points li {
     font-family: var(--font-ui);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
     color: var(--text-charcoal);
-    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--pink-border);
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
 }
 .platform-academy-image {
     border-radius: var(--radius-lg);
@@ -2012,21 +2020,33 @@ footer,
     color: var(--pink-light);
 }
 
-/* ─── Responsive Media Queries ─── */
+/* ═══════════════════════════════════════════════════════════════
+   ─── RESPONSIVE DESIGN & MOBILE OPTIMIZATION ───
+   ═══════════════════════════════════════════════════════════════ */
+
 @media (max-width: 1100px) {
     .platform-hero-container {
         grid-template-columns: 1fr;
         text-align: center;
+        gap: 20px;
     }
     .platform-hero-content {
         max-width: 100%;
         margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
     .platform-hero-actions {
         justify-content: center;
     }
     .platform-hero-visual {
-        margin-top: 30px;
+        margin-top: 14px;
+        justify-content: center;
+        padding-right: 0;
+    }
+    .hero-circle-wrapper {
+        margin: 0 auto;
     }
     .platform-service-layout {
         grid-template-columns: 1fr;
@@ -2052,7 +2072,6 @@ footer,
     .platform-booking {
         grid-template-columns: 1fr;
     }
-    .home-video-story,
     .platform-academy,
     .platform-credentials {
         grid-template-columns: 1fr;
@@ -2065,6 +2084,7 @@ footer,
 }
 
 @media (max-width: 768px) {
+    /* Header & Mobile Toggle */
     .desktop-nav,
     .header-cta {
         display: none;
@@ -2072,11 +2092,499 @@ footer,
     .mobile-nav-toggle {
         display: flex;
     }
-    .platform-card-grid,
-    .platform-work-grid,
-    .platform-service-grid,
-    .platform-proof-grid {
+    .site-header {
+        padding: 0 16px;
+        height: 64px;
+    }
+
+    /* ─── 01 HERO SECTION MOBILE: Grand, Centered, Spacious & Beautiful ─── */
+    .platform-hero {
+        min-height: auto;
+        padding: 24px 16px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+    }
+    .platform-hero-container {
         grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 0;
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .platform-hero-content {
+        max-width: 100%;
+        margin: 0 auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .platform-kicker {
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-bottom: 6px;
+        text-align: center;
+        color: var(--pink);
+    }
+    .platform-hero-title {
+        font-size: clamp(32px, 8.5vw, 42px);
+        line-height: 1.08;
+        margin: 6px 0 12px;
+        letter-spacing: -0.8px;
+        text-align: center;
+    }
+    .platform-hero-copy {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 18px;
+        max-width: 360px;
+        text-align: center;
+        color: var(--text-body);
+    }
+    .platform-hero-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        width: 100%;
+        max-width: 340px;
+        margin-bottom: 6px;
+    }
+    .platform-hero-actions .platform-button {
+        padding: 11px 20px;
+        font-size: 12.5px;
+        font-weight: 600;
+        flex: 1;
+        text-align: center;
+    }
+    .platform-hero-visual {
+        margin-top: 8px;
+        justify-content: center;
+        width: 100%;
+        padding: 0;
+        display: flex;
+    }
+    .hero-circle-wrapper {
+        width: min(290px, 74vw);
+        height: min(290px, 74vw);
+        margin: 0 auto;
+    }
+    .hero-circle__badge {
+        bottom: 10px;
+        padding: 5px 14px;
+        font-size: 10.5px;
+        gap: 6px;
+    }
+    .hero-circle__badge .live-pulse {
+        width: 7px;
+        height: 7px;
+    }
+
+    /* ─── 02 COMPACT 2-COLUMN GRIDS ACROSS ALL PAGES ─── */
+    /* Homepage Studios */
+    .platform-card-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+    .platform-card-image {
+        height: 130px !important;
+    }
+    .card-badge {
+        top: 6px !important;
+        left: 6px !important;
+        padding: 3px 7px !important;
+        font-size: 9.5px !important;
+    }
+    .platform-card-copy {
+        padding: 12px 10px !important;
+    }
+    .branch-label {
+        font-size: 10px !important;
+        letter-spacing: 1px !important;
+        margin-bottom: 2px !important;
+    }
+    .platform-card-copy h3 {
+        font-size: 13.5px !important;
+        line-height: 1.2 !important;
+        margin-bottom: 4px !important;
+    }
+    .branch-meta {
+        font-size: 10.5px !important;
+        line-height: 1.35 !important;
+        margin-bottom: 8px !important;
+    }
+    .branch-actions {
+        display: flex !important;
+        gap: 6px !important;
+        flex-wrap: wrap !important;
+        margin-top: 6px !important;
+    }
+    .btn-text-link {
+        font-size: 10.5px !important;
+        padding: 4px 10px !important;
+        border-radius: var(--radius-pill) !important;
+        background: var(--bg-alt) !important;
+        border: 1px solid var(--border-soft) !important;
+        text-decoration: none !important;
+        display: inline-flex !important;
+        width: fit-content !important;
+    }
+
+    /* Homepage Signature Services */
+    .platform-service-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+    .platform-service-image {
+        height: 120px !important;
+    }
+    .service-card-meta {
+        padding: 10px 8px !important;
+    }
+    .service-card-meta h3 {
+        font-size: 12.5px !important;
+        line-height: 1.25 !important;
+        margin-bottom: 3px !important;
+    }
+    .service-price {
+        font-size: 11.5px !important;
+    }
+
+    /* Homepage & Subpage Gallery Grids */
+    .platform-work-grid,
+    .platform-gallery-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        margin-bottom: 24px !important;
+    }
+    .work-card,
+    .gallery-card {
+        height: 180px !important;
+        border-radius: var(--radius-md) !important;
+    }
+    .work-num,
+    .gallery-card-num {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 10px !important;
+        top: 8px !important;
+        right: 8px !important;
+    }
+    .gallery-card-overlay {
+        padding: 10px 8px !important;
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        background: linear-gradient(180deg, transparent 35%, rgba(20, 17, 16, 0.90) 100%) !important;
+    }
+    .gallery-card-overlay h4 {
+        font-size: 11.5px !important;
+        margin-bottom: 2px !important;
+    }
+    .gallery-card-overlay p {
+        font-size: 9.5px !important;
+        line-height: 1.2 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* ─── 03 WHY CLIENTS RETURN (THE STANDARD) ─── */
+    .platform-proof-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    .proof-card {
+        padding: 16px 14px !important;
+        border-radius: var(--radius-md) !important;
+        background: var(--bg-card) !important;
+        border: 1px solid var(--border-card) !important;
+        box-shadow: var(--shadow-soft) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        height: auto !important;
+    }
+    .proof-num {
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        color: var(--pink) !important;
+        margin-bottom: 6px !important;
+        line-height: 1 !important;
+    }
+    .proof-card h3 {
+        font-family: var(--font-display) !important;
+        font-size: 13.5px !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        margin-bottom: 4px !important;
+        color: var(--text-black) !important;
+    }
+    .proof-card p {
+        font-size: 11px !important;
+        line-height: 1.45 !important;
+        color: var(--text-body) !important;
+        margin: 0 !important;
+    }
+
+    /* ─── 04 ACADEMY SECTION (HOMEPAGE) ─── */
+    .platform-academy {
+        grid-template-columns: 1fr !important;
+        padding: 30px 18px !important;
+        gap: 24px !important;
+        margin: 20px auto 40px !important;
+        border-radius: var(--radius-lg) !important;
+    }
+    .platform-academy-copy h2 {
+        font-size: 26px !important;
+        line-height: 1.15 !important;
+        margin: 6px 0 10px !important;
+    }
+    .platform-academy-copy p {
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 14px !important;
+    }
+    .academy-points {
+        gap: 8px !important;
+        margin-bottom: 18px !important;
+    }
+    .academy-points li {
+        font-size: 12px !important;
+        padding: 8px 12px !important;
+        border-radius: var(--radius-sm) !important;
+    }
+    .platform-academy-actions {
+        display: flex !important;
+        gap: 8px !important;
+        margin-top: 14px !important;
+        flex-wrap: wrap !important;
+    }
+    .platform-academy-actions .platform-button {
+        padding: 10px 16px !important;
+        font-size: 12px !important;
+        flex: 1 !important;
+        text-align: center !important;
+    }
+    .platform-academy-image {
+        height: 220px !important;
+        border-radius: var(--radius-md) !important;
+    }
+
+    /* ─── 05 CREDENTIALS SECTION ─── */
+    .platform-credentials {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+    .platform-credentials-collage {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto !important;
+        height: auto !important;
+        gap: 10px !important;
+    }
+    .credential-feature {
+        grid-column: span 2 !important;
+        grid-row: span 1 !important;
+        height: 180px !important;
+    }
+    .credential-sub {
+        height: 120px !important;
+    }
+
+    /* Services Page Catalog (services.html) */
+    .service-menu-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+    .menu-item-media {
+        height: 110px !important;
+    }
+    .menu-price-badge {
+        padding: 3px 7px !important;
+        font-size: 10px !important;
+        top: 6px !important;
+        right: 6px !important;
+    }
+    .menu-item-body {
+        padding: 10px 8px !important;
+    }
+    .menu-item-top h3 {
+        font-size: 12px !important;
+        line-height: 1.25 !important;
+        margin-bottom: 2px !important;
+    }
+    .menu-time-tag {
+        font-size: 9px !important;
+        padding: 2px 5px !important;
+    }
+    .menu-desc {
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+        margin-bottom: 6px !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .menu-meta {
+        font-size: 9px !important;
+        gap: 3px !important;
+        margin-bottom: 8px !important;
+    }
+    .menu-meta span {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .menu-card-actions {
+        flex-direction: column !important;
+        gap: 4px !important;
+    }
+    .menu-card-actions .platform-button,
+    .menu-book-btn {
+        padding: 5px 6px !important;
+        font-size: 10px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* Studios Page Profile Cards (contact.html) */
+    .studios-page-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+    .studio-profile-image {
+        height: 110px !important;
+    }
+    .studio-profile-body {
+        padding: 10px 8px !important;
+    }
+    .studio-profile-body h3 {
+        font-size: 12.5px !important;
+        margin-bottom: 4px !important;
+    }
+    .studio-address {
+        font-size: 10px !important;
+        margin-bottom: 6px !important;
+    }
+    .studio-details-list {
+        font-size: 9.5px !important;
+        padding: 6px 0 !important;
+        margin-bottom: 8px !important;
+        gap: 4px !important;
+    }
+    .studio-action-row {
+        flex-direction: column !important;
+        gap: 4px !important;
+    }
+    .studio-action-row .platform-button {
+        padding: 5px 6px !important;
+        font-size: 10px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* About Pillars & Stats (about.html) */
+    .pillars-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        margin-top: 20px !important;
+    }
+    .pillar-card {
+        padding: 12px 8px !important;
+    }
+    .pillar-num {
+        font-size: 18px !important;
+        margin-bottom: 2px !important;
+    }
+    .pillar-card h3 {
+        font-size: 12px !important;
+        margin-bottom: 4px !important;
+    }
+    .pillar-card p {
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+    }
+    .about-stats-row {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+        margin-top: 18px !important;
+        padding-top: 16px !important;
+    }
+    .astat b {
+        font-size: 20px !important;
+    }
+    .astat span {
+        font-size: 10px !important;
+    }
+
+    /* Academy Stats & Offers (academy.html) */
+    .academy-stats-grid,
+    .offer-features-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+    .stat-card {
+        padding: 10px 8px !important;
+    }
+    .stat-card-num {
+        font-size: 20px !important;
+    }
+    .stat-card-label {
+        font-size: 10px !important;
+    }
+
+    /* Feature Strip */
+    .platform-feature-strip {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+        padding: 16px 10px !important;
+    }
+    .feature-strip-item strong {
+        font-size: 11px;
+    }
+    .feature-strip-item small {
+        font-size: 9.5px;
+    }
+
+    /* Other Mobile Tweaks */
+    .platform-stats {
+        padding: 14px 12px !important;
+    }
+    .platform-stats-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+        padding: 0;
+    }
+    .stat-item {
+        background: var(--white);
+        padding: 8px 10px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-soft);
+        gap: 8px;
+        justify-content: flex-start;
+    }
+    .stat-icon {
+        font-size: 16px;
+    }
+    .stat-item p {
+        font-size: 10.5px;
+        line-height: 1.25;
+    }
+    .platform-section {
+        padding: 36px 14px;
     }
     .planner-grid {
         grid-template-columns: 1fr;
@@ -2084,26 +2592,180 @@ footer,
     .planner-note {
         grid-column: span 1;
     }
-    .platform-stats-container {
+    .concierge-box {
         grid-template-columns: 1fr;
-        gap: 16px;
+        padding: 20px 14px;
+        gap: 20px;
     }
-    .platform-feature-strip {
-        grid-template-columns: 1fr 1fr;
+
+    /* ─── 06 CTA BANNER BOX (COMPACT ON MOBILE) ─── */
+    .services-cta-section,
+    .cta-banner-section,
+    .gallery-cta-section {
+        padding: 24px 14px 36px !important;
+    }
+    .cta-banner-box {
+        padding: 26px 16px !important;
+        border-radius: var(--radius-md) !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .cta-banner-box h2 {
+        font-size: 22px !important;
+        margin-bottom: 6px !important;
+        color: #FFFFFF !important;
+    }
+    .cta-banner-box p {
+        font-size: 12px !important;
+        color: #D6CEC7 !important;
+        margin-bottom: 16px !important;
+        line-height: 1.45 !important;
+        max-width: 290px !important;
+    }
+    .cta-banner-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        width: 100% !important;
+        max-width: 280px !important;
+        margin: 0 auto !important;
+    }
+    .cta-banner-actions .platform-button {
+        padding: 10px 16px !important;
+        font-size: 12px !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* ─── 07 FOOTER SIDE-BY-SIDE CATEGORIES & CLEAN LAYOUT (ALL PAGES) ─── */
+    footer,
+    .platform-footer {
+        padding: 36px 16px 20px !important;
+        width: 100% !important;
+    }
+    .platform-footer-inner {
+        width: 100% !important;
+        display: block !important;
+        max-width: 100% !important;
     }
     .footer-container,
     .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 20px 14px !important;
+        margin-bottom: 20px !important;
+        width: 100% !important;
+    }
+    .footer-brand,
+    .footer-col.brand-col {
+        grid-column: span 2 !important;
+        text-align: center !important;
+        align-items: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        margin-bottom: 6px !important;
+    }
+    .footer-col.brand-col .brand {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+    .footer-brand p,
+    .footer-desc {
+        max-width: 100% !important;
+        font-size: 11.5px !important;
+        line-height: 1.45 !important;
+        text-align: center !important;
+        color: #B5ACA3 !important;
+    }
+    .footer-brand h2,
+    .footer-col.brand-col .brand-text b {
+        font-size: 18px !important;
+    }
+    .brand-mark-light img,
+    .footer-col.brand-col .brand-mark img {
+        width: 34px !important;
+        height: 34px !important;
+        margin: 0 auto 2px !important;
+    }
+    .footer-column,
+    .footer-col {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+    }
+    .footer-col-title,
+    .footer-col h4 {
+        font-size: 10px !important;
+        letter-spacing: 1.5px !important;
+        margin-bottom: 4px !important;
+        color: var(--pink) !important;
+    }
+    .footer-column a,
+    .footer-column span,
+    .footer-col ul,
+    .footer-col li,
+    .footer-col a,
+    .footer-col p {
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+        color: #CBC4BC !important;
+    }
+    .footer-col ul {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+    }
+    .footer-col:nth-child(4) {
+        grid-column: span 2 !important;
+        text-align: center !important;
+        align-items: center !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(212, 131, 139, 0.15) !important;
+        border-radius: var(--radius-md) !important;
+        padding: 12px 14px !important;
+        margin-top: 4px !important;
+    }
+    .footer-socials {
+        justify-content: center !important;
+        gap: 8px !important;
+        margin-top: 4px !important;
+    }
+    .footer-socials a {
+        font-size: 11px !important;
+        padding: 4px 12px !important;
     }
     .footer-bottom {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
+        width: 100% !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+        padding-top: 14px !important;
+        margin-top: 14px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 8px !important;
     }
-    .footer-legal,
-    .footer-tagline {
-        justify-content: center;
+    .footer-bottom p {
+        font-size: 10.5px !important;
+        color: #8C847B !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+    .footer-legal {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 14px !important;
+        flex-wrap: wrap !important;
+        width: 100% !important;
+    }
+    .footer-legal a {
+        font-size: 10.5px !important;
+        color: #A39991 !important;
     }
 }
 
@@ -3269,30 +3931,33 @@ footer,
 
 /* CTA Banner Box */
 .cta-banner-box {
-    background: var(--text-black);
+    background: #141110;
     color: var(--white);
-    border-radius: var(--radius-lg);
-    padding: 60px 40px;
+    border-radius: var(--radius-xl);
+    padding: 44px 32px;
     text-align: center;
-    box-shadow: var(--shadow-card);
-    max-width: 1360px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    max-width: 1080px;
     margin: 0 auto;
+    border: 1px solid rgba(212, 131, 139, 0.25);
 }
 .cta-banner-box h2 {
     font-family: var(--font-display);
-    font-size: 36px;
+    font-size: clamp(24px, 3.2vw, 36px);
     font-weight: 700;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    color: #FFFFFF;
 }
 .cta-banner-box p {
-    font-size: 15px;
-    color: var(--border-card);
-    max-width: 620px;
-    margin: 0 auto 30px;
+    font-size: 14.5px;
+    color: #D6CEC7;
+    max-width: 520px;
+    margin: 0 auto 24px;
+    line-height: 1.55;
 }
 .cta-banner-actions {
     display: flex;
-    gap: 16px;
+    gap: 14px;
     justify-content: center;
     flex-wrap: wrap;
 }
@@ -3307,8 +3972,12 @@ footer,
 /* Responsive Overrides */
 @media (max-width: 992px) {
     .academy-stats-grid,
-    .pillars-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .pillars-grid,
+    .offer-features-grid,
+    .service-menu-grid,
+    .studios-page-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
     }
     .curriculum-timeline {
         grid-template-columns: 1fr;
@@ -3317,32 +3986,32 @@ footer,
     .graduate-showcase-grid,
     .instructor-grid,
     .story-grid,
-    .studios-page-grid,
     .concierge-box {
-        grid-template-columns: 1fr;
-    }
-    .offer-features-grid {
-        grid-template-columns: 1fr;
-    }
-    .service-menu-grid {
         grid-template-columns: 1fr;
     }
 }
 @media (max-width: 600px) {
     .academy-stats-grid,
     .pillars-grid,
-    .form-row,
-    .about-stats-row {
+    .offer-features-grid,
+    .about-stats-row,
+    .service-menu-grid,
+    .studios-page-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+    .form-row {
         grid-template-columns: 1fr;
     }
     .academy-urgency-banner {
         flex-direction: column;
         align-items: flex-start;
+        padding: 14px 12px;
     }
     .offer-card {
-        padding: 40px 20px;
+        padding: 24px 14px;
     }
     .enroll-wrapper {
-        padding: 30px 18px;
+        padding: 24px 14px;
     }
 }
